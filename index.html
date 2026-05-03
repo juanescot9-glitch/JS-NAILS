@@ -3,73 +3,207 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JS NAILS - Cotizador</title>
+    <title>JS NAILS | Professional Studio</title>
     <style>
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f9f9f9; text-align: center; padding: 20px; }
-        .container { background: white; max-width: 400px; margin: auto; padding: 20px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
-        h1 { color: #d4a5b2; margin-bottom: 5px; }
+        :root {
+            --lila-suave: #f3e5f5;
+            --lila-acento: #ce93d8;
+            --texto: #4a148c;
+            --blanco: #ffffff;
+        }
+
+        body {
+            font-family: 'Playfair Display', serif;
+            background-color: var(--blanco);
+            color: var(--texto);
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: var(--lila-suave);
+            padding: 40px 20px;
+            text-align: center;
+            border-bottom: 2px solid var(--lila-acento);
+        }
+
+        h1 { font-size: 3rem; margin: 0; letter-spacing: 5px; color: var(--texto); }
+        h2 { font-weight: 300; color: var(--lila-acento); }
+
+        .container { max-width: 900px; margin: auto; padding: 20px; }
+
+        /* Estilo Cotizador */
+        .section-box {
+            background: var(--lila-suave);
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+
         label { display: block; margin: 15px 0 5px; font-weight: bold; }
-        select, input { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px; }
-        .total-box { margin-top: 25px; padding: 15px; background: #fff0f3; border-radius: 10px; }
-        #precio-final { font-size: 24px; color: #b05d7a; font-weight: bold; }
-        .btn-enviar { background-color: #25d366; color: white; border: none; padding: 12px; border-radius: 8px; width: 100%; cursor: pointer; margin-top: 10px; font-weight: bold; }
+        select, input { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid var(--lila-acento); margin-bottom: 10px; font-size: 16px; }
+
+        .price-display {
+            background: var(--blanco);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px dashed var(--lila-acento);
+        }
+
+        #total { font-size: 32px; font-weight: bold; color: var(--texto); }
+        #anticipo { font-size: 18px; color: #7b1fa2; margin-top: 5px; }
+
+        /* Sección de Imágenes */
+        .gallery { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-top: 20px; }
+        .gallery-item { width: 45%; min-width: 280px; border-radius: 15px; overflow: hidden; border: 5px solid var(--lila-suave); }
+        .gallery-item img { width: 100%; height: auto; display: block; transition: 0.3s; }
+        .gallery-item img:hover { transform: scale(1.05); }
+
+        /* Apartado de Pago */
+        .payment-box {
+            background: #fdfbff;
+            border: 2px solid var(--lila-acento);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+
+        .btn-whatsapp {
+            background-color: #25d366;
+            color: white;
+            border: none;
+            padding: 15px;
+            width: 100%;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        .btn-whatsapp:hover { background-color: #128c7e; }
+
+        footer { text-align: center; padding: 40px; font-size: 14px; color: #999; }
     </style>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
-<div class="container">
+<header>
     <h1>JS NAILS</h1>
-    <p>Personaliza tu set y obtén tu presupuesto</p>
-    <hr>
+    <h2>Nail Studio & Art</h2>
+</header>
 
-    <label>Tipo de Aplicación:</label>
-    <select id="base" onchange="calcular()">
-        <option value="0">Selecciona...</option>
-        <option value="250">Gelish (Color liso) - $250</option>
-        <option value="450">Acrílico Punta Básica - $450</option>
-        <option value="550">Esculturales - $550</option>
-        <option value="300">Retoque - $300</option>
-    </select>
+<div class="container">
+    
+    <div class="section-box">
+        <h3 style="text-align: center;">Cotizador de Servicios</h3>
+        
+        <label>Técnica de Base:</label>
+        <select id="tecnica" onchange="calcular()">
+            <option value="150">Gel Semipermanente - $150</option>
+            <option value="250">Acrílico Tamaño #1 - $250</option>
+            <option value="300">Acrílico Tamaño #2 - $300</option>
+            <option value="350">Acrílico Tamaño #3 - $350</option>
+            <option value="400">Acrílico Tamaño #4 - $400</option>
+            <option value="450">Acrílico Tamaño #5 - $450</option>
+            <option value="500">Acrílico Tamaño #6 - $500</option>
+        </select>
 
-    <label>Largo de uña:</label>
-    <select id="largo" onchange="calcular()">
-        <option value="0">Natural / #1-2 (Incluido)</option>
-        <option value="50">#3 al #5 (+$50)</option>
-        <option value="100">#6 en adelante (+$100)</option>
-    </select>
+        <label>Efectos / Técnica Especial (Por uña):</label>
+        <select id="efecto" onchange="calcular()">
+            <option value="0">Ninguno (Incluye 2 tonos lisos)</option>
+            <option value="10">Espejo / Aurora / Azúcar / Glitter / Mármol (+$10)</option>
+            <option value="15">Suéter / Blooming / Relieve / Baby Boomer (+$15)</option>
+            <option value="20">Diseño 3D (+$20)</option>
+        </select>
+        <input type="number" id="cant_efecto" placeholder="¿Cuántas uñas con este efecto?" min="0" max="10" onchange="calcular()">
 
-    <label>Decoración / Extras:</label>
-    <select id="diseno" onchange="calcular()">
-        <option value="0">Sin diseño extra</option>
-        <option value="50">Efecto (Espejo, Aurora) +$50</option>
-        <option value="100">Mano alzada sencillo +$100</option>
-        <option value="150">Cristales / Full Design +$150</option>
-    </select>
+        <label>Cristales:</label>
+        <select id="cristales" onchange="calcular()">
+            <option value="0">Sin cristales</option>
+            <option value="10">Chico (+$10 por uña)</option>
+            <option value="15">Mediano (+$15 por uña)</option>
+            <option value="20">Grande (+$20 por uña)</option>
+        </select>
+        <input type="number" id="cant_cristales" placeholder="¿En cuántas uñas?" min="0" max="10" onchange="calcular()">
 
-    <div class="total-box">
-        <p>Total estimado:</p>
-        <div id="precio-final">$0</div>
+        <label>Retiros:</label>
+        <select id="retiro" onchange="calcular()">
+            <option value="0">Sin retiro</option>
+            <option value="10">Retiro Gel (+$10 por uña)</option>
+            <option value="20">Retiro Acrílico (+$20 por uña)</option>
+        </select>
+        <input type="number" id="cant_retiro" placeholder="¿Cuántas uñas a retirar?" min="0" max="10" onchange="calcular()">
+
+        <div class="price-display">
+            <p>Total Estimado:</p>
+            <div id="total">$150</div>
+            <div id="anticipo">Anticipo requerido (40%): $60</div>
+        </div>
     </div>
 
-    <button class="btn-enviar" onclick="enviarPedido()">Enviar pedido por WhatsApp</button>
+    <div class="section-box">
+        <h3 style="text-align: center;">✨ Más Cotizados ✨</h3>
+        <div class="gallery">
+            <div class="gallery-item">
+                <img src="https://raw.githubusercontent.com/juanescot9-glitch/JS-NAILS/main/1000131147.png" alt="Uñas Populares 1">
+            </div>
+            <div class="gallery-item">
+                <img src="https://raw.githubusercontent.com/juanescot9-glitch/JS-NAILS/main/1000131148.png" alt="Uñas Populares 2">
+            </div>
+        </div>
+    </div>
+
+    <div class="payment-box">
+        <h3 style="text-align: center;">Información de Pago</h3>
+        <p>Aceptamos pagos por transferencia o tarjeta para asegurar tu cita.</p>
+        <p><strong>Datos para Transferencia (CLABE):</strong></p>
+        <p style="background: #eee; padding: 10px; border-radius: 5px;">
+            CLABE: 638180000160250626<br>
+            Nombre: Sayda González<br>
+            Banco: Nu
+        </p>
+        
+        <label>Selecciona tu opción de pago:</label>
+        <select id="opcion_pago">
+            <option value="TOTAL">Pago Total al Contado</option>
+            <option value="ANTICIPO">Pago de Anticipo (40%)</option>
+        </select>
+
+        <button class="btn-whatsapp" onclick="enviarWhatsApp()">Agendar Cita vía WhatsApp</button>
+    </div>
+
 </div>
+
+<footer>
+    &copy; 2024 JS NAILS | Chihuahua, México
+</footer>
 
 <script>
     function calcular() {
-        let base = parseFloat(document.getElementById('base').value);
-        let largo = parseFloat(document.getElementById('largo').value);
-        let diseno = parseFloat(document.getElementById('diseno').value);
+        let base = parseFloat(document.getElementById('tecnica').value);
+        let efecto = parseFloat(document.getElementById('efecto').value) * (parseInt(document.getElementById('cant_efecto').value) || 0);
+        let cristales = parseFloat(document.getElementById('cristales').value) * (parseInt(document.getElementById('cant_cristales').value) || 0);
+        let retiro = parseFloat(document.getElementById('retiro').value) * (parseInt(document.getElementById('cant_retiro').value) || 0);
 
-        let total = base + largo + diseno;
-        document.getElementById('precio-final').innerText = "$" + total;
+        let total = base + efecto + cristales + retiro;
+        let ant = total * 0.40;
+
+        document.getElementById('total').innerText = "$" + total;
+        document.getElementById('anticipo').innerText = "Anticipo requerido (40%): $" + ant.toFixed(2);
     }
 
-    function enviarPedido() {
-        let total = document.getElementById('precio-final').innerText;
-        let baseText = document.getElementById('base').options[document.getElementById('base').selectedIndex].text;
-        let largoText = document.getElementById('largo').options[document.getElementById('largo').selectedIndex].text;
-        
-        let mensaje = `Hola JS NAILS! Me gustaría agendar:%0A- Servicio: ${baseText}%0A- Largo: ${largoText}%0A- Total estimado: ${total}`;
+    function enviarWhatsApp() {
+        let total = document.getElementById('total').innerText;
+        let anticipo = document.getElementById('anticipo').innerText;
+        let pagoSelect = document.getElementById('opcion_pago').value;
+        let tecnica = document.getElementById('tecnica').options[document.getElementById('tecnica').selectedIndex].text;
+
+        let mensaje = `¡Hola JS NAILS! ✨%0A%0AQuiero agendar una cita:%0A- *Servicio:* ${tecnica}%0A- *Total:* ${total}%0A- *${anticipo}*%0A- *Mi opción de pago:* ${pagoSelect}%0A%0A¿Me confirmas disponibilidad?`;
         
         window.open(`https://wa.me/526143563910?text=${mensaje}`);
     }
