@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>JS NAILS - Cotizador</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f9f9f9; text-align: center; padding: 20px; }
+        .container { background: white; max-width: 400px; margin: auto; padding: 20px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h1 { color: #d4a5b2; margin-bottom: 5px; }
+        label { display: block; margin: 15px 0 5px; font-weight: bold; }
+        select, input { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #ddd; }
+        .total-box { margin-top: 25px; padding: 15px; background: #fff0f3; border-radius: 10px; }
+        #precio-final { font-size: 24px; color: #b05e70; font-weight: bold; }
+        .btn-enviar { background-color: #25d366; color: white; padding: 12px; border: none; border-radius: 8px; width: 100%; cursor: pointer; margin-top: 10px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>JS NAILS</h1>
+    <p>Personaliza tu set y obtén tu presupuesto</p>
+    <hr>
+
+    <label>Tipo de Aplicación:</label>
+    <select id="base" onchange="calcular()">
+        <option value="0">Selecciona...</option>
+        <option value="250">Gelish (Color liso) - $250</option>
+        <option value="450">Acrílico Punta Básica - $450</option>
+        <option value="550">Esculturales - $550</option>
+        <option value="300">Retoque - $300</option>
+    </select>
+
+    <label>Largo de uña:</label>
+    <select id="largo" onchange="calcular()">
+        <option value="0">Natural / #1-2 (Incluido)</option>
+        <option value="50">#3 al #5 (+$50)</option>
+        <option value="100">#6 en adelante (+$100)</option>
+    </select>
+
+    <label>Decoración / Extras:</label>
+    <select id="diseno" onchange="calcular()">
+        <option value="0">Sin diseño extra</option>
+        <option value="50">Efecto (Espejo, Aurora) +$50</option>
+        <option value="100">Mano alzada sencillo +$100</option>
+        <option value="150">Cristales / Full Design +$150</option>
+    </select>
+
+    <div class="total-box">
+        <p>Total estimado:</p>
+        <div id="precio-final">$0</div>
+    </div>
+
+    <button class="btn-enviar" onclick="enviarPedido()">Enviar pedido por WhatsApp</button>
+</div>
+
+<script>
+    function calcular() {
+        let base = parseFloat(document.getElementById('base').value);
+        let largo = parseFloat(document.getElementById('largo').value);
+        let diseno = parseFloat(document.getElementById('diseno').value);
+        
+        let total = base + largo + diseno;
+        document.getElementById('precio-final').innerText = "$" + total;
+    }
+
+    function enviarPedido() {
+        let total = document.getElementById('precio-final').innerText;
+        let baseText = document.getElementById('base').options[document.getElementById('base').selectedIndex].text;
+        let largoText = document.getElementById('largo').options[document.getElementById('largo').selectedIndex].text;
+        
+        let mensaje = `Hola JS NAILS! Me gustaría agendar: %0A- Servicio: ${baseText}%0A- Largo: ${largoText}%0A- Total estimado: ${total}`;
+        
+        // Aquí pondrías tu número de WhatsApp
+        window.open(`https://wa.me/TU_NUMERO_AQUI?text=${mensaje}`);
+    }
+</script>
+
+</body>
+</html>
